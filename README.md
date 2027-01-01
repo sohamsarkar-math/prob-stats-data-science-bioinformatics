@@ -9,6 +9,6 @@ Self-contained R and Bayesian statistics portfolio covering **HW_1 through HW_8*
 - **HW_7–HW_8:** Linear regression/ANOVA and Bayesian likelihood–prior–posterior inference.
 
 ## Quick Start
-1. Place external CSVs in `data/raw/` (see `data/README.md`).
-2. Open the repo in RStudio/Positron and restore packages (optional): `renv::restore()`.
-3. Run scripts in order from `scripts/hw_01_r_foundations/` to `scripts/hw_08_bayesian_inference/`.
+1. The external data files are in CSV formats inside `DataTables_Miscell/` (see `DataTables_Miscell/README.md`).
+2. The Assignments are in pdf format inside `Problems/` (see `Problems/README.md`).
+3. The solutions are in both pdf and rmd formats inside `Solutions/` (see `Solutions/README.md`)
