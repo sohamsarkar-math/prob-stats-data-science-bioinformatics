@@ -1,1 +1,3 @@
-This folder contains all the problems that we have attempted for the course STAT 5353: Probability and Statistics for Data Science and Bioinformatics.
+## Contents
+
+This folder contains all the problems/project templates in .pdf format.
