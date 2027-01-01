@@ -1,1 +1,4 @@
-This folder contains the solutions for the Problems we tackled in STAT 5353: Probability and Statistics for Data Science and Bioinformatics.
+> [!NOTE]
+> Solutions for **STAT 5353: Probability and Statistics for Data Science and Bioinformatics**.
+> - **`.Rmd`** — Line-by-line reproducible code.
+> - **`.pdf`** — Rendered outputs and accompanying results.
