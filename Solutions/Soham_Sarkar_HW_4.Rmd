@@ -1,0 +1,185 @@
+---
+title: "Soham_Sarkar_HW_4"
+author: "Soham Sarkar"
+date: "2025-03-02"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+
+# Problem 1
+```{r}
+library(readr)
+library(UsingR)
+library(ggplot2)
+library(dplyr)
+sleep_data <- read_csv("~/Downloads/Sleep_health_and_lifestyle_dataset.csv")
+data(sleep_data)
+str(sleep_data)
+
+
+# Part (a)
+# Histogram of Heart Rate
+ggplot(data = sleep_data) + 
+  geom_histogram(mapping = aes(x = `Heart Rate`), bins = 30) + 
+  labs(title = "Distribution of Heart Rate", x = "Heart Rate", y = "Frequency")
+  
+
+# Part (b)
+# Check column names to ensure correct references
+colnames(sleep_data)
+# Fix the typo in BMI Category
+if ("BMI Category" %in% colnames(sleep_data)) {
+  sleep_data$`BMI Category`[sleep_data$`BMI Category` == "Normal Weight"] <- "Normal"
+} else {
+  stop("Column 'BMI_Category' not found in the dataset. Check column names.")
+}
+# Ensure Age and Sleep_Duration are numeric
+sleep_data$Age <- as.numeric(sleep_data$Age)
+sleep_data$`Sleep Duration` <- as.numeric(sleep_data$`Sleep Duration`)
+# Create scatter plot
+ggplot(data = sleep_data, aes(x = Age, y = `Sleep Duration`, color = as.factor(`BMI Category`))) +
+  geom_point() +
+  labs(title = "Sleep Duration vs. Age", x = "Age", y = "Sleep Duration", color = "BMI Category")
+
+
+# Part (c)
+# Create scatter plot with trend lines
+ggplot(data = sleep_data, aes(x = Age, y = `Sleep Duration`, color = as.factor(`BMI Category`))) +
+  geom_point(alpha = 0.6) +  # Scatter plot points
+  geom_smooth(method = "lm", se = FALSE) +  # Trend lines per BMI category
+  labs(title = "Sleep Duration vs. Age with Trend Lines", x = "Age", y = "Sleep Duration", 
+       color = "BMI Category")
+
+
+# Part (d)
+# Create a point, a jitter, a box plot and a violin plot respectively
+ggplot(data = sleep_data, aes(x = `Sleep Disorder`, y = `Sleep Duration`, 
+                              color = as.factor(`BMI Category`))) +
+  geom_point(alpha = 0.6) +  # Scatter plot points
+  geom_jitter(alpha = 0.5) + # Jitter plot
+  geom_boxplot(alpha = 0.4) + # Box plot
+  geom_violin(alpha = 0.3)
+```
+
+
+# Problem 2
+```{r}
+# Load necessary libraries
+library(UsingR)
+library(ggplot2)
+library(dplyr)
+str(UScereal)
+data("UScereal")
+
+# Replace the levels of mfr with full manufacturer names the original levels being
+# "G", "K", "N", "P", "Q", "R"
+levels(UScereal$mfr) <- c("General Mills", "Kelloggs", "Nabisco", "Post", "Quaker Oats", 
+                          "Ralston Purina")
+# Turn shelf into a factor with levels "Low", "Middle", and "Upper"
+UScereal$shelf <- factor(UScereal$shelf, levels = c(1, 2, 3), labels = c("Lower", "Middle", "Upper"))
+str(UScereal)
+
+# Part (a): Create two plots (Modify these as per the given problem statement)
+# Recreate the first plot
+ggplot(data = UScereal) +
+  geom_bar(mapping = aes(x = mfr, fill = shelf), position = "dodge") +
+  labs(title = "Manufacturer frequency plot by display itself", x = "Manufacturer", y = "count", 
+       fill = "shelf") +
+  theme_gray()
+# Recreate the second plot
+ggplot(data = UScereal) +
+  geom_bar(mapping = aes(x = mfr, fill = shelf), position = "dodge") +
+  labs(title = "Manufacturer frequency plot by display itself", x = "Manufacturer", y = "count", 
+       fill = "shelf") +
+  facet_wrap(shelf~., nrow = 3) +
+  theme_gray()
+
+cat("Both the plots are for discrete variables,\n",
+    "    the first bar plot compares the 3 shelves from each manufacturer together,\n",
+    "    whereas the second bar plot is a facet wrap by a discrete variable\n",
+    "    (splits the first bar plot into 3 panels),\n",
+    "    which compares the lower, middle, and upper shelves separately for each manufacturer.\n")
+
+
+# Part (b)
+# Trend lines without confidence interval for each of the 3 levels
+ggplot(data = UScereal, mapping = aes(x = potassium, y = calories, colour = shelf), fill = shelf) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "Trend lines between calories and potassium with display shelf", x = "potassium", 
+       y = "calories", fill = "shelf") +
+  theme_gray()
+
+
+# Part (c)
+ggplot(data = UScereal, mapping = aes(x = mfr, y = carbo, colour = shelf), fill = shelf) +
+  geom_boxplot() +
+  labs(title = "Carbohydrate supply from Manufacturers with display shelf", x = "Manufacturer", 
+       y = "carbo", fill = "shelf") +
+  theme_gray()
+
+
+# Part (d)
+ggplot(data = UScereal, mapping = aes(x = protein)) +
+  geom_histogram(position = "dodge", bins = 7) +
+  geom_density(mapping = aes(x = protein)) +
+  labs(title = "Density vs Protein", x = "protein", y = "density") +
+  facet_wrap(shelf~., nrow = 3) +
+  theme_gray()
+
+```
+
+
+
+# Problem 3
+
+```{r}
+library(readr)
+wine_data <- read_csv("~/Downloads/winequality-red.csv")
+
+data(wine_data)
+str(wine_data)
+
+# Part (a)
+# Load necessary libraries
+library(ggplot2)
+library(readr)
+# Create the scatter plot
+ggplot(wine_data, aes(x = pH, y = alcohol, color = as.factor(quality))) +
+  geom_point() +  # Scatter plot
+  labs(title = "Alcohol vs pH Colored by Wine Quality", x = "pH", y = "Alcohol", color = "Quality")
+
+
+# Part (b)
+# Create the scatter plot with faceting by Quality
+ggplot(wine_data, aes(x = pH, y = alcohol)) +
+  geom_point(color = "orange") +  # Scatter plot with blue points
+  facet_wrap(~ quality) +  # Facet by Quality
+  labs(title = "Alcohol vs pH Faceted by Wine Quality", x = "pH", y = "Alcohol")
+
+
+# Part (c)
+# Load necessary library
+library(dplyr)  # For data manipulation
+# Create alcohol percentage buckets
+wine_data <- wine_data %>%
+  mutate(alcohol_bucket = cut(alcohol, 
+                              breaks = c(8, 9, 10.5, 12, 16), 
+                              labels = c("(8-9]", "(9-10.5]", "(10.5-12]", "(12-16]")))
+# Create the boxplot
+ggplot(wine_data, aes(x = as.factor(quality), y = `volatile acidity`, fill = alcohol_bucket)) +
+  geom_boxplot() +
+  labs(title = "Volatile Acidity vs Wine Quality across Alcohol Buckets", 
+       x = "Wine Quality", y = "Volatile Acidity", fill = "Alcohol % Bucket")
+
+```
+
+
+
+
+
+
+

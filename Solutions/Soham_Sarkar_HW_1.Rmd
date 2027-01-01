@@ -1,0 +1,280 @@
+---
+title: "soham_sarkar_hw_1"
+author: "Soham Sarkar"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+# Problem 1(a)
+```{r}
+x <- 19 + 4 - 5/(4^5)
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(b)
+```{r}
+x <- ((4 - 6)^2 - 2 * abs(5 - 8))/(80 - 4 * (6^2))
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(c)
+```{r}
+x <- log2((18 * sqrt(15 + 16))/((5 - 2)^3 * (5 + 8)^2))
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(d)
+```{r}
+x <- ((18 + cos(pi/4))/(factorial(5) + abs(20 - 10)))^(1/5)
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(e)
+```{r}
+x <- exp(sqrt((9 + 8)/(4 + 5)^2))
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(f)
+```{r}
+x <- sqrt((factorial(9))/(20 + factorial(12)))
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(g)
+```{r}
+x <- 5 - 4^(1/2) + 16/(8^(1/3))
+x # The ouput is an integer, so need to round upto 2 decimal places
+```
+
+# Problem 1(h)
+```{r}
+x <- exp(10/sqrt((5 + 2) * sqrt(10 + 4)))
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(i)
+```{r}
+x <- ((11 + sin(pi/4))/(factorial(3) + abs(- 10)))^2
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(j)
+```{r}
+x <- log((10^2 + 5 - factorial(3))/sqrt(3.5 - sqrt(4)))
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(k)
+```{r}
+x <- log2(sqrt((15 + 10)/(12 + 11)))
+format(round(x, digits = 2), nsmall = 2)
+```
+
+# Problem 1(l)
+```{r}
+x <- ((11 + factorial(12))/(factorial(13) + 14))^2
+format(round(x, digits = 2), nsmall = 2)
+```
+
+
+# Problem 2
+```{r}
+# Part (a)
+x <- c(16, 9, 17, 12, 22, 13, 8, 15, 19, 11, 10, 21) # Input data vector
+x
+
+# Part (b) - Data vector with month abbreviation
+names(x) <- c('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+x
+
+# Part (c) - Total and average ampules breaking in the year 2023
+sum(x) # Total broken ampules
+round(mean(x), digits = 2) # Average broken ampules
+
+# Part (d)
+names(which.max(x)) # month with maximum broken ampules
+names(which.min(x)) # month with minimum broken ampules
+
+# Part (e)
+for (i in 1:length(x)) { # This is spanning for each entry of the vector data
+  if (!is.na(x[i]) && x[i] <= 15) { # required condition while dealing with any missing datas
+    print(x[i]) # printing out the required output
+  }
+}
+```
+
+
+# Problem 3
+```{r}
+
+# Part (a) US death rate per 1,000 individuals as a data vector
+x <- c(8.07, 8.10, 8.22, 8.24, 8.44, 8.49, 8.64, 8.68, 8.70, 10.30)
+x
+
+# Part (b) - Death data vector from 2011 to 2020 i.e. spanning over a decade
+names(x) <- c('2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020')
+x
+
+# Part (c)
+names(which.max(x)) # The year with maximum death rate
+names(which.min(x)) # The year with minimum death rate
+
+# Part(d)
+d <- diff(x, 1)
+names(d) <- c('2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020')
+names(which.max(d)) # The year difference with the greatest increase from previous year
+names(which.min(d)) # The year difference with the greatest decrease from previous year
+```
+
+# Problem 4
+```{r}
+
+# Part (a)
+install.packages("survival", repos = "https://cran.rstudio.com/") # install the package "survival"
+library(survival) # Load the library
+
+# Part (b)
+aml
+leukemia
+data(cancer, package="survival")
+dim(leukemia$time) # Finding the dimension of the data in leukemia
+
+# Part (c)
+max(leukemia$time)  # Maximum survival time
+min(leukemia$time)  # Minimum survival time
+
+# Part (d)
+unique(leukemia$time)  # Get unique survival times
+```
+
+# Problem 5
+```{r}
+# Part (a)
+A <- c(0.02, 0.04, 0.05, 0.07, 0.08, 0.03, 0.02, 0.05, 0.08) # forming a vector with 9 data points
+B <- x ** -2 
+C <- B [B > 0.1] #. spacing works well along with the assignment
+
+# Part (b)
+
+# ID Number
+id <- seq(1, 8) # Space is given between assignment operators
+
+# Student Gender
+gender <- c(rep("Male", 4), rep("Female", 4)) # Spaces are provided optimally
+
+# Height in inches
+height <- c(56.75, 49.00, 58.00, 53.00, 58.75, 58.25, 59.25, 56.25) # Spaces are provided as instructed
+
+# Weight in lb
+weight <- c(73.80, 50.00, 99.40, 67.20, 102.20, 97.80, 81.00, 93.40) # Spaces are provided as instructed
+
+# Create Data Frame
+A <- data.frame(id, gender, height, weight) # Spaces are provided as instructed
+
+# Calculate BMI
+bmi <- 703 * weight * height ^ -2 # Spaces are provided between arithmetic operators
+
+# Add BMI into Data Frame
+B <- cbind(A, bmi) # Spaces are provided as instructed
+
+# Part (c)
+
+# Create a function to convert Celsius to Fahrenheit
+C <- function (F) { # Opening curly brace never goes on its own line
+  (F - 32) * 5 / 9 # Proper indentation is required for new line after opening curly brace
+} # Curly brace end on the last line
+```
+
+
+# Problem 6
+```{r}
+for (n in (0:999)) { # spans for all integers between 0 and 999
+  d1 <- (n %/% 1) %% 10 # units place
+  d2 <- (n %/% 10) %% 10 # tens place
+  d3 <- (n %/% 100) %% 10 # hundreds place
+  if (d1^3 + d2^3 + d3^3 == n) { # Armstrong condition check
+    print(n) # Armstrong number is the output
+  }
+}
+```
+
+# Problem 7
+```{r}
+# Binomial coefficients using logarithmic approach
+nChoosek <- function(n, k) { # function construction with inputs n and k
+  nCk <- exp(log(factorial(n)) - log(factorial(k)) - log(factorial(n - k))) # function body as given
+} # end of function nChoosek
+
+print(nChoosek(n = 6, k = 0)) # output of the function 6Choose0
+print(nChoosek(n = 6, k = 1)) # output of the function 6Choose1
+print(nChoosek(n = 6, k = 2)) # output of the function 6Choose2
+print(nChoosek(n = 6, k = 3)) # output of the function 6Choose3
+print(nChoosek(n = 6, k = 4)) # output of the function 6Choose4
+print(nChoosek(n = 6, k = 5)) # output of the function 6Choose5
+print(nChoosek(n = 6, k = 6)) # output of the function 6Choose6
+```
+
+
+# Problem 8
+```{r}
+palindrome_check <- function(x) {
+  str_x <- as.character(x) # Convert the integer to a string
+  rev_str_x <- paste(rev(strsplit(str_x, NULL)[[1]]), collapse = "") # Reverse the string
+  return(str_x == rev_str_x) # Check if the original and reversed strings are equal
+}
+
+print(palindrome_check(x = 7456547)) # output of the function with specified x = 7456547
+print(palindrome_check(x = 7456548)) # output of the function with specified x = 7456548
+print(palindrome_check(x = 2448)) # output of the function with specified x = 2448
+print(palindrome_check(x = 123454321)) # output of the function with specified x = 123454321
+```
+
+
+# Problem 9
+```{r}
+biological_sequence <- function(seq) { # Start of the function call
+  seq <- toupper(seq)  # Converting to uppercase incase lower case is submitted
+  seq_chars <- strsplit(seq, NULL)[[1]]  # Split the sequence into characters for each nucleotide binding
+  
+  if (all(seq_chars %in% c("A", "C", "G", "T"))) { # DNA sequence (A, C, G, T only)
+    return("It is a DNA sequence!")
+  } else if (all(seq_chars %in% c("A", "C", "G", "U"))) { # RNA sequence (A, C, G, U only)
+    return("It is an RNA sequence!")
+  } else if (all(seq_chars %in% c("H", "S", "E", "C", "T", "G"))) { # Protein secondary structure sequence (H, S, E, C, T, G)
+    return("It is a protein secondary structure sequence!")
+  } else if (all(seq_chars %in% c("A", "C", "D", "E", "F", "G", "H", "I", 
+                                "K", "L", "M", "N", "P", "Q", "R", "S", 
+                                "T", "V", "W", "Y"))) { # Check for amino acid sequence (20 standard amino acid codes)
+    return("It is an amino acid sequence!")
+  } else { # If it doesn't match any of the above category
+    return("It is an invalid biological sequence!")
+  }
+} # End of the function call
+
+print(biological_sequence("CTTAAG"))
+print(biological_sequence("GUUTTC"))
+print(biological_sequence("PHSRN"))
+print(biological_sequence("HHHEE"))
+print(biological_sequence("BJXXX"))
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

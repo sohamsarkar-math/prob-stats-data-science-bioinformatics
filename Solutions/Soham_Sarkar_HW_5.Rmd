@@ -1,0 +1,227 @@
+---
+title: "Soham_Sarkar_HW_5"
+author: "Soham Sarkar"
+date: "2025-03-21"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+# Problem 1
+```{r}
+
+# Part (a)
+set.seed(20240101)  # Fix a random seed
+# Possible values for each die
+die1 <- c(1, 2, 3, 4)
+die2 <- c(2, 4, 6, 8)
+# Simulate rolling the dice 100 times
+X <- numeric(100)  # Empty vector to store sums
+for (i in 1:100) {
+  roll1 <- sample(die1, 1)  # Possible values for the first die
+  roll2 <- sample(die2, 1)  # Possible values for the second die
+  X[i] <- roll1 + roll2 # Sum of the two dice each time
+}
+# Show first few results
+head(X)
+
+
+# Part (b)
+library(ggplot2) # Load ggplot library
+# Create a histogram using ggplot2
+ggplot(data.frame(X), aes(x = X)) +
+  geom_histogram(binwidth = 1, fill = "green", color = "black") +
+  labs(title = "Histogram of 100 Dice Sums", x = "Sum of Dice", y = "Frequency")
+
+# Part (c)
+n <- length(X)
+sample_mean <- mean(X) # Calculate the sample mean
+sample_variance <- var(X) # Calculate the sample variance
+# Round to three decimal places
+sample_mean <- round(sample_mean, 3)
+sample_variance <- round(sample_variance, 3)
+# Print results
+cat("Sample Mean:", sample_mean, "\n")
+cat("Sample Variance:", sample_variance, "\n")
+
+```
+
+
+# Problem 5
+```{r}
+
+# Part (a)
+p <- 1/8  # Probability of breast cancer
+k <- 5    # Example: Probability that the 5th woman is the first diagnosed with breast cancer
+dgeom(k - 1, prob = p)  # Compute P(X = 5)
+
+
+# Part (b)
+p <- 1/8   # Probability of breast cancer
+k <- 20    # First confirmed case at the 20th woman
+prob <- dgeom(k - 1, prob = p)
+round(prob, 4)  # Round to 4 decimal places
+
+
+# Part (c)
+p <- 1/8   # Probability of breast cancer
+k <- 10    # First confirmed case at or before the 10th woman
+prob <- pgeom(k - 1, prob = p)  # Compute cumulative probability
+round(prob, 4)  # Round to 4 decimal places
+
+
+# Part (d)
+p <- 1/8   # Probability of breast cancer
+k <- 5     # First confirmed case at or before the 5th woman
+prob <- pgeom(k - 1, prob = p)  # Compute cumulative probability
+round(prob, 4)  # Round to 4 decimal places
+
+```
+
+
+# Problem 6
+```{r}
+
+# Part (a)
+n <- 20
+p <- 1/6
+prob_a <- dbinom(0, size = n, prob = p)
+round(prob_a, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (b)
+prob_b <- 1 - dbinom(0, size = n, prob = p)
+round(prob_b, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (c)
+prob_c <- pbinom(3, size = n, prob = p)
+round(prob_c, 3) # Rounding numerical answer to 3 decimal places
+
+```
+
+
+# Problem 7
+```{r}
+
+# Part (a)
+n <- 50
+p <- 0.15
+prob_a <- pbinom(10, size = n, prob = p)
+round(prob_a, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (b)
+library(ggplot2)
+
+# Define parameters
+n <- 50
+p <- 0.15
+x_vals <- 0:20  # Number of people with Rh-negative blood (0 to 20)
+probs <- dbinom(x_vals, size = n, prob = p)  # Compute probabilities
+
+# Create a data frame for plotting
+df <- data.frame(x_vals, probs)
+
+# Plot using ggplot2
+ggplot(df, aes(x = x_vals, y = probs)) +
+  geom_bar(stat = "identity", fill = "orange", color = "black") +
+  labs(title = "Probability Distribution of Rh-Negative Blood Type",
+       x = "Number of People with Rh-Negative Blood", y = "Probability")
+
+```
+
+
+# Problem 8
+```{r}
+
+# Part (a)
+mu <- 7.5
+sigma <- 1.25
+prob_a <- 1 - pnorm(5, mean = mu, sd = sigma)
+round(prob_a, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (b)
+prob_b <- pnorm(8.75, mean = mu, sd = sigma)
+round(prob_b, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (c)
+prob_c <- pnorm(8.5, mean = mu, sd = sigma) - pnorm(5.5, mean = mu, sd = sigma)
+round(prob_c, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (d)
+q1 <- qnorm(0.25, mean = mu, sd = sigma) # First quartile
+q2 <- qnorm(0.50, mean = mu, sd = sigma) # Median
+q3 <- qnorm(0.75, mean = mu, sd = sigma) # Third quartile
+round(c(q1, q2, q3), 3) # Rounding numerical answer to 3 decimal places
+
+```
+
+
+# Problem 9
+```{r}
+
+# Part (a)
+mu <- 80
+sigma <- sqrt(132)
+prob_high_bp <- 1 - pnorm(90, mean = mu, sd = sigma)
+round(prob_high_bp, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (b)
+q1 <- qnorm(0.25, mean = mu, sd = sigma) # Lower quartile
+q2 <- qnorm(0.50, mean = mu, sd = sigma) # Median
+q3 <- qnorm(0.75, mean = mu, sd = sigma) # Upper quartile
+round(c(q1, q2, q3), 3) # Rounding numerical answer to 3 decimal places
+
+```
+
+
+# Problem 10
+```{r}
+
+# Part (a)
+dpois(k, lambda = 100)
+
+
+# Part (b)
+prob_95 <- dpois(95, lambda = 100)
+round(prob_95, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (c)
+prob_more_105 <- 1 - ppois(105, lambda = 100)
+round(prob_more_105, 3) # Rounding numerical answer to 3 decimal places
+
+
+# Part (d)
+library(ggplot2)
+
+# Define the range of X values
+x_values <- 90:110
+probabilities <- dpois(x_values, lambda = 100)
+# Create a dataframe
+data <- data.frame(Bacteria_Count = x_values, Probability = probabilities)
+# Plot the bar chart
+ggplot(data, aes(x = Bacteria_Count, y = Probability)) +
+  geom_bar(stat = "identity", fill = "blue", alpha = 0.7) +
+  labs(title = "Poisson Distribution of Bacteria Count",
+       x = "Number of Bacteria per Unit Volume", y = "Probability")
+
+```
+
+
+
+
+
+
+
+
+
+
+

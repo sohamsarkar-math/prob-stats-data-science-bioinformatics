@@ -1,0 +1,174 @@
+---
+title: "Soham_Sarkar_HW_6"
+author: "Soham Sarkar"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+# Problem 1
+```{r}
+
+# Given lambda
+lambda <- 2
+# Compute probability P(3 <= X <= 5)
+prob <- ppois(5, lambda) - ppois(2, lambda)
+# Print result
+print(prob)
+
+```
+
+
+# Problem 2
+```{r}
+
+# Part (a)
+
+# Define the rate parameter (lambda = 1/mean)
+lambda <- 1/30
+# Compute P(X > 25)
+probability <- 1 - pexp(25, rate = lambda)
+# Print result
+print(probability)
+
+# Part(b)
+
+# Given parameters
+mu <- 30 # Mean of the Exponential distribution
+sigma <- 30 # Standard deviation (same as mean for Exponential)
+n <- 50 # Sample size
+# Compute standard deviation of sample mean
+sigma_xbar <- sigma/sqrt(n)
+# Compute probability P(X > 25) using normal approximation
+probability <- (1 - pnorm(25, mean = mu, sd = sigma_xbar))
+# Print result
+print(probability)
+
+```
+
+
+# Problem 3
+```{r}
+
+# Given data
+n <- 200
+x <- 40
+p_hat <- x/n  # Sample proportion
+# Standard error
+SE <- sqrt((p_hat * (1 - p_hat))/n)
+# Z-score for 95% confidence interval
+z_alpha <- qnorm(0.975)  # 1.96
+# Confidence interval
+lower_bound <- p_hat - z_alpha * SE
+upper_bound <- p_hat + z_alpha * SE
+# Print result
+c(lower_bound, upper_bound)
+
+```
+
+
+# Problem 4
+```{r}
+
+# Load the iris dataset
+data(iris)
+str(iris)
+
+# Part (a)
+# Compute 95% Confidence Interval for the mean of Sepal.Length
+t.test(iris$Sepal.Length, conf.level = 0.95)
+
+# Part (b)
+# Load the iris dataset
+data(iris)
+# Subset data for Setosa and Versicolor species
+setosa <- iris$Sepal.Length[iris$Species == "setosa"]
+versicolor <- iris$Sepal.Length[iris$Species == "versicolor"]
+# Perform two-sample t-test assuming unequal variances by default
+t_test_result <- t.test(setosa, versicolor, alternative = "two.sided", conf.level = 0.95)
+# Print the test results
+print(t_test_result)
+
+pt(-10.521, 49) # Step-5 of two-sided significance test for finding p-value
+
+```
+
+
+# Problem 5
+```{r}
+# Sample data
+cholesterol <- c(185, 190, 180, 195, 200, 175, 185, 182, 188, 178,
+                 192, 200, 195, 185, 180, 185, 190, 195, 182, 198)
+# Perform one-sample t-test
+t.test(cholesterol, mu = 180, alternative = "two.sided")
+
+sd(cholesterol) # Compute the standard deviation for Step-4 's' value
+
+```
+
+
+# Problem 6
+```{r}
+# Sample size and results
+x <- 110
+n <- 150
+p0 <- 0.80
+
+# Proportion test (without continuity correction)
+prop.test(x, n, p = p0, alternative = "two.sided", correct = FALSE)
+
+1 - pnorm(-2.04, 0, 1)
+
+```
+
+
+# Problem 7
+```{r}
+
+# Given data
+mean_A <- 1.85   # mean growth rate of species A
+mean_B <- 2.00   # mean growth rate of species B
+sd_A <- 0.837    # standard deviation for species A
+sd_B <- 0.812    # standard deviation for species B
+n_A <- 300       # sample size for species A
+n_B <- 200       # sample size for species B
+# Calculate the t-statistic
+t_stat <- (mean_A - mean_B) / sqrt((sd_A^2 / n_A) + (sd_B^2 / n_B))
+# Calculate degrees of freedom for Welch's t-test
+df <- ((sd_A^2 / n_A + sd_B^2 / n_B)^2) / 
+  (((sd_A^2 / n_A)^2 / (n_A - 1)) + ((sd_B^2 / n_B)^2 / (n_B - 1)))
+# Calculate the p-value for a one-sided test
+p_value <- pt(t_stat, df = df)
+# Output the t-statistic and p-value
+t_stat
+p_value
+
+```
+
+
+# Problem 8
+```{r}
+# Data
+x1 <- 72  # successes in treatment group
+n1 <- 100 # size of treatment group
+x2 <- 48  # successes in control group
+n2 <- 120 # size of control group
+# Perform one-sided test: H0: p1 <= p2 vs H1: p1 > p2
+prop.test(x = c(x1, x2), n = c(n1, n2), alternative = "greater", correct = FALSE)
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+

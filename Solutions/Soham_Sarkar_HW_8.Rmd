@@ -1,0 +1,83 @@
+---
+title: "Soham_Sarkar_HW_8"
+author: "Soham Sarkar"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+```{r}
+
+# Problem 2(b)
+
+# Load required library
+library(ggplot2)
+# Define the parameters
+theta_vals <- seq(0, 1, by = 0.1)
+n <- 100
+k <- 57
+# Compute binomial probabilities
+likelihoods <- dbinom(k, size = n, prob = theta_vals)
+# Create a data frame for plotting
+df <- data.frame(theta = theta_vals, likelihood = likelihoods)
+df
+# Plot using ggplot2
+ggplot(df, aes(x = theta, y = likelihood)) +
+  geom_point() +
+  geom_line(color = "blue") +
+  labs(title = "Likelihood Function for theta given 57 successes in 100 trials",
+    x = "theta", y = "Likelihood")
+
+
+# Problem 2(c)
+
+# Since prior is uniform, posterior (directly proportional to) likelihood
+unnormalized_posterior <- likelihoods
+# Normalize to get posterior probabilities
+posterior <- unnormalized_posterior / sum(unnormalized_posterior)
+# Create data frame for plotting
+posterior_df <- data.frame(theta = theta_vals, posterior = posterior)
+posterior_df
+# Plot posterior
+ggplot(posterior_df, aes(x = theta, y = posterior)) +
+  geom_point() +
+  geom_line(color = "orange") +
+  labs(title = "Posterior Distribution of theta given 57 successes out of 100",
+    x = "theta", y = "pi(theta | data)")
+
+
+# Problem 2(d)
+
+# Define a sequence of theta values between 0 and 1
+theta_vals <- seq(0, 1, length.out = 1000)
+# Unnormalized posterior density (proportional to likelihood * prior)
+unnormalized_density <- theta_vals ^ 57 * (1 - theta_vals)^43
+# Normalize the density so it integrates to 1
+normalized_density <- unnormalized_density / sum(unnormalized_density) / 
+  (theta_vals[2] - theta_vals[1])
+# Create data frame for plotting
+df <- data.frame(theta = theta_vals, posterior_density = normalized_density)
+# Plot using ggplot2
+ggplot(df, aes(x = theta, y = posterior_density)) +
+  geom_line(color = "black") +
+  labs(title = "Posterior Density of theta given 57 successes out of 100",
+    x = "theta", y = "pi(theta | data)")
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,304 @@
+---
+title: "Soham_Sarkar_HW_3"
+author: "Soham Sarkar"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+# Problem 1
+```{r}
+library(readr)
+library(UsingR)
+# install.packages("palmerpenguins", repos = "https://cran.r-project.org")
+install.packages("palmerpenguins", repos = "https://cran.r-project.org/bin/macosx/big-sur-arm64/contrib/4.4/palmerpenguins_0.1.1.tgz")
+library(palmerpenguins)
+data("penguins") # Load Data
+
+# Part (a)
+# Convert species and island to factor variables
+penguins$species <- as.factor(penguins$species)
+penguins$island <- as.factor(penguins$island)
+str(penguins)
+
+
+# Part (b)
+# Create scatter plot
+library(ggplot2) # Load gpplot2 library
+ggplot(penguins, aes(x = flipper_length_mm, y = bill_length_mm, color = species)) +
+  geom_point(size = 3, alpha = 0.7) +
+  labs(title = "Flipper Length vs. Bill Length", 
+       x = "Flipper Length (mm)", y = "Bill Length (mm)", color = "Species")
+
+
+# Part (c)
+# Compute Pearson correlation coefficient
+# cor(penguins$flipper_length_mm, penguins$bill_length_mm, method = "pearson")
+cor(penguins$flipper_length_mm, penguins$bill_length_mm, method = "pearson", use = "complete.obs")
+
+
+# Part (d)
+# Subset the dataset by species
+adelie_penguins <- subset(penguins, species == "Adelie")
+chinstrap_penguins <- subset(penguins, species == "Chinstrap")
+gentoo_penguins <- subset(penguins, species == "Gentoo")
+# Check the first few rows of each subset
+head(adelie_penguins)
+head(chinstrap_penguins)
+head(gentoo_penguins)
+
+
+# Part (e)
+# Compute correlation for each species
+adelie_cor <- cor(adelie_penguins$flipper_length_mm, adelie_penguins$bill_length_mm, method = "pearson", 
+                  use = "complete.obs")
+chinstrap_cor <- cor(chinstrap_penguins$flipper_length_mm, chinstrap_penguins$bill_length_mm, method = "pearson", 
+                     use = "complete.obs")
+gentoo_cor <- cor(gentoo_penguins$flipper_length_mm, gentoo_penguins$bill_length_mm, method = "pearson", 
+                  use = "complete.obs")
+# Print results
+cat("Pearson correlation for Adelie penguins:", adelie_cor, "\n")
+cat("Pearson correlation for Chinstrap penguins:", chinstrap_cor, "\n")
+cat("Pearson correlation for Gentoo penguins:", gentoo_cor, "\n")
+
+
+# Part (f)
+# Create scatter plot with trend lines for each species
+ggplot(penguins, aes(x = flipper_length_mm, y = bill_length_mm, color = species)) +
+  geom_point(size = 3, alpha = 0.7) +  # Scatter plot points
+  geom_smooth(method = "lm", se = FALSE) +  # Trend lines (linear regression)
+  labs(title = "Flipper Length vs. Bill Length by Species",
+       x = "Flipper Length (mm)", y = "Bill Length (mm)", color = "Species")
+
+
+# Part (g)
+# Compute mean and median, rounding to 2 decimal places
+mean_body_mass <- round(tapply(penguins$body_mass_g, penguins$island, mean, na.rm = TRUE), 2)
+median_body_mass <- round(tapply(penguins$body_mass_g, penguins$island, median, na.rm = TRUE), 2)
+# Print results
+print("Mean Body Mass (g) for each island:")
+print(mean_body_mass)
+print("Median Body Mass (g) for each island:")
+print(median_body_mass)
+
+
+# Part (h)
+# Create density plot
+ggplot(penguins, aes(x = bill_depth_mm, fill = species, color = species)) +
+  geom_density(alpha = 0.4) +  # Density curves with transparency
+  labs(title = "Density Plot of Bill Depth by Species",
+       x = "Bill Depth (mm)", y = "Density", fill = "Species", color = "Species")
+
+
+# Part (i)
+# Create boxplot
+ggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +
+  geom_boxplot() +
+  geom_violin(alpha = 0.6) +  # Violin plot with transparency
+  labs(title = "Boxplot of Body Mass by Species", x = "Species", y = "Body Mass (g)")
+
+
+# Part (j)
+# Create stacked bar plot
+ggplot(penguins, aes(x = species, fill = sex)) +
+  geom_bar() +
+  labs(title = "Stacked Bar Plot of Species vs. Sex", x = "Species", y = "Count", fill = "Sex")
+
+```
+
+
+# Problem 2
+```{r}
+library(readr)
+heart_data <- read.csv("~/Downloads/heart.csv")
+
+# Part (a)
+# Convert 'thal' to a factor variable
+heart_data$thal <- as.factor(heart_data$thal)
+# Check if the conversion was successful
+str(heart_data$thal)
+
+
+# Part (b)
+# Convert 'cp' into a factor variable with custom labels
+heart_data$cp <- factor(heart_data$cp, levels = c(0, 1, 2, 3), 
+                        labels = c("Typ", "Aty", "Non", "Asy"))
+# Check if the conversion was successful
+str(heart_data$cp)
+# View first few rows to confirm
+head(heart_data$cp)
+
+
+# Part (c)
+# Create a new factor variable 'cholesterol_level' based on cholesterol levels
+heart_data$cholesterol_level <- cut(heart_data$chol, breaks = c(-Inf, 199, 239, Inf), 
+                                    labels = c("Desirable", "Medium", "High"), right = TRUE)
+# Check if the new variable was created successfully
+str(heart_data$cholesterol_level)
+# View first few rows to confirm
+head(heart_data[c("chol", "cholesterol_level")])
+
+
+# Part (d)
+# Create a new factor variable 'blood_level' based on resting blood pressure levels
+heart_data$blood_level <- cut(heart_data$trestbps, breaks = c(-Inf, 119, 139, Inf), 
+                              labels = c("Normal", "At Risk", "High"), right = TRUE)
+# Check if the new variable was created successfully
+str(heart_data$blood_level)
+# View first few rows to confirm
+head(heart_data[c("trestbps", "blood_level")])
+
+
+# Part (e)
+# Load ggplot2 package
+library(ggplot2)
+# Create the bar plot with bars ordered by frequency
+ggplot(heart_data, aes(x = reorder(thal, -table(thal)[thal]), fill = thal)) +
+  geom_bar() +
+  labs(title = "Bar Plot of Thal (Ordered by Frequency)", x = "Thal", y = "Number of Patients")
+
+
+# Part (f)
+# Load ggplot2 package
+library(ggplot2)
+
+# Convert 'sex' variable to factor with labels
+heart_data$sex <- factor(heart_data$sex, levels = c(0, 1), labels = c("Female", "Male"))
+# Create a simple boxplot
+ggplot(heart_data, aes(x = sex, y = chol, fill = sex)) +
+  geom_boxplot() +
+  labs(title = "Boxplot of Cholesterol Levels by Sex", x = "Sex", 
+       y = "Cholesterol Level (mg/dL)") 
+
+# Mean
+mean_female <- round(mean(heart_data$chol[heart_data$sex == "Female"], na.rm = TRUE), 2)
+mean_male <- round(mean(heart_data$chol[heart_data$sex == "Male"], na.rm = TRUE), 2)
+# Median
+median_female <- round(median(heart_data$chol[heart_data$sex == "Female"], na.rm = TRUE), 2)
+median_male <- round(median(heart_data$chol[heart_data$sex == "Male"], na.rm = TRUE), 2)
+# Standard Deviation
+sd_female <- round(sd(heart_data$chol[heart_data$sex == "Female"], na.rm = TRUE), 2)
+sd_male <- round(sd(heart_data$chol[heart_data$sex == "Male"], na.rm = TRUE), 2)
+# Interquartile Range (IQR)
+iqr_female <- round(IQR(heart_data$chol[heart_data$sex == "Female"], na.rm = TRUE), 2)
+iqr_male <- round(IQR(heart_data$chol[heart_data$sex == "Male"], na.rm = TRUE), 2)
+# Print Results
+cat("Summary Statistics for Cholesterol Levels:\n")
+cat("Female - Mean:", mean_female, ", Median:", median_female, ", Std Dev:", sd_female, 
+    ", IQR:", iqr_female, "\n")
+cat("Male - Mean:", mean_male, ", Median:", median_male, ", Std Dev:", sd_male, 
+    ", IQR:", iqr_male, "\n")
+
+
+# Part (g)
+heart_data$sex <- factor(heart_data$sex, levels = c(0, 1), labels = c("Female", "Male"))
+# Histogram for Female Patients
+ggplot(heart_data, aes(x = trestbps)) +
+  geom_histogram(binwidth = 10, fill = "blue", color = "black", alpha = 0.7) +
+  labs(title = "Histogram of Resting Blood Pressure (Female Patients)",
+       x = "Resting Blood Pressure (mmHg)", y = "Frequency") +
+  facet_wrap(~ sex, scales = "free")  # This automatically separates males and females
+
+```
+
+
+# Problem 3
+```{r}
+library(ggplot2)
+data("diamonds")
+
+# Part (a)
+# Convert variables to factors
+diamonds$cut <- as.factor(diamonds$cut)
+diamonds$color <- as.factor(diamonds$color)
+diamonds$clarity <- as.factor(diamonds$clarity)
+# Check the structure to confirm changes
+str(diamonds)
+
+
+# Part (b)
+cor(diamonds$price, diamonds$carat, method = "pearson")
+cor(diamonds$price, diamonds$depth, method = "pearson")
+cor(diamonds$price, diamonds$table, method = "pearson")
+cor(diamonds$price, diamonds$price, method = "pearson")
+cor(diamonds$price, diamonds$x, method = "pearson")
+cor(diamonds$price, diamonds$y, method = "pearson")
+cor(diamonds$price, diamonds$z, method = "pearson")
+
+
+# Part (c)
+# Select relevant numeric variables
+numeric_vars <- diamonds[, c("price", "carat", "depth", "table", "x", "y", "z")]
+# Compute Pearson correlation coefficients with price
+cor_values <- cor(numeric_vars, use = "complete.obs")["price", ]
+# Convert to a data frame
+cor_df <- data.frame(Variable = names(cor_values), Correlation = cor_values)
+# Remove 'price' itself
+cor_df <- cor_df[cor_df$Variable != "price", ]
+# Sort in decreasing order
+cor_df <- cor_df[order(-cor_df$Correlation), ]
+ggplot(cor_df, aes(x = reorder(Variable, -Correlation), y = Correlation)) +
+  geom_bar(stat = "identity", fill = "orange") +
+  labs(title = "Correlation of Variables with Price", x = "Variable", y = "Pearson Correlation")
+
+
+# Part (d)
+# Select numeric variables
+numeric_vars <- diamonds[, c("carat", "depth", "table", "x", "y", "z")]
+# Compute Pearson correlation of `carat` with other variables
+cor_carat <- cor(numeric_vars, use = "complete.obs")["carat", ]
+# Find the variable with the highest correlation with `carat`
+best_var <- names(which.max(abs(cor_carat[-1])))  # Exclude 'carat' itself
+print(best_var)  # Displays the most correlated variable
+# Scatter plot of price vs. best correlated variable with carat
+ggplot(diamonds, aes_string(x = best_var, y = "price")) +
+  geom_point(alpha = 0.3, color = "blue") +  # Scatter points
+  geom_smooth(method = "lm", color = "red") +  # Linear regression line
+  labs(title = paste("Price vs", best_var), x = best_var, y = "Price")
+# Intercept: The expected price when the x-variable (most correlated with carat) is zero. If x = 0 isn’t meaningful in context (e.g., size cannot be 0), the intercept has limited real-world meaning.
+# Slope: Represents the change in price per unit increase in the x-variable. A positive slope means an increase in x leads to a higher price, while a negative slope means the opposite.
+
+
+# Part (e)
+# Filter dataset for colors G, E, and F
+diamonds_subset <- subset(diamonds, color %in% c("G", "E", "F"))
+# Simple density plot of price by color
+ggplot(diamonds_subset, aes(x = price, color = color)) +
+  geom_density(size = 1) +  # Density curves
+  labs(title = "Density Plot of Price for Colors G, E, and F", x = "Price", y = "Density")
+
+                            
+# Part (f)
+# Box plot for Price by Color
+ggplot(diamonds, aes(x = color, y = price)) +
+  geom_boxplot() +
+  labs(title = "Price by Color")
+# Box plot for Price by Cut
+ggplot(diamonds, aes(x = cut, y = price)) +
+  geom_boxplot() +
+  labs(title = "Price by Cut")
+# Box plot for Price by Clarity
+ggplot(diamonds, aes(x = clarity, y = price)) +
+  geom_boxplot() +
+  labs(title = "Price by Clarity")
+
+
+# Part (g)
+ggplot(diamonds, aes(x = cut, fill = color)) +
+  geom_bar(position = "stack") +
+  labs(title = "Stacked Bar Plot of Cut and Color", x = "Cut", y = "Count")
+
+
+```
+
+
+
+
+
+
+
+
+
+

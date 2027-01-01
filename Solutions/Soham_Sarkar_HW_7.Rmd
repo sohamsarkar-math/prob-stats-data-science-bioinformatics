@@ -1,0 +1,188 @@
+---
+title: "Soham_Sarkar_HW_7"
+author: "Soham Sarkar"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+# Problem 1
+```{r}
+# Part (a)
+
+# Load the package
+library(readr)
+library(UsingR)
+library(ggplot2)
+# Create a data frame with the given data
+data <- data.frame(age = c(45, 50, 55, 60, 65, 70, 75, 80), 
+                   chol = c(200, 220, 240, 250, 270, 290, 310, 330))
+# Create scatter plot with linear regression line
+ggplot(data, aes(x = age, y = chol)) +
+  geom_point(color = "blue", size = 3) +  # scatter plot points
+  geom_smooth(method = "lm", se = TRUE, color = "red") + # linear regression line
+  labs(title = "Relationship Between Age and Cholesterol Level",
+    x = "Age (years)", y = "Cholesterol Level (mg/dL)")
+
+
+# Part (b)
+# Assigning the predictor and response variables respectively
+x <- data$age # Predictor
+y <- data$chol # Response
+x_bar <- mean(x)
+y_bar <- mean(y)
+s_xy <- sum((x - x_bar) * (y - y_bar)) 
+s_xx <- sum((x - x_bar)^2) 
+beta_1_cap <- (s_xy)/s_xx # according to BLUE or, MLE or, LS estimators
+beta_0_cap <- y_bar - (beta_1_cap * x_bar) # according to BLUE or, MLE or, LS estimators
+beta_0_cap # y-intercept of the line y = (beta_0_cap) + (beta_1_cap)*x
+beta_1_cap # coefficient of x or slope of the line y = (beta_0_cap) + (beta_1_cap)*x
+# Thus the equation of the simple linear regression model is
+# y = 36.07143 + 3.642857*x as computed above
+
+# Part (c)
+# Fit linear model
+m1 <- lm(chol ~ age, data = data)
+# Display coefficients
+summary(m1)
+# Get 95% confidence intervals for coefficients
+confint(m1, level = 0.95)
+
+
+# Part (d)
+# Predict cholesterol for age 62
+predict(m1, newdata = data.frame(age = 62))
+
+```
+
+
+# Problem 2
+```{r}
+
+# Part (a)
+
+# Load required library
+library(ggplot2)
+# Set a seed for reproducibility
+set.seed(1)
+
+# Generate synthetic data
+substrate_concentration <- seq(0.1, 10, by = 0.1)
+enzyme_activity <- 5*substrate_concentration + rnorm(length(substrate_concentration), 
+                                                     mean = 0, sd = 1.5)
+# Create a data frame to store the data
+data <- data.frame(Substrate_Concentration = substrate_concentration,
+  Enzyme_Activity = enzyme_activity)
+
+# Create scatter plot with linear regression line
+ggplot(data, aes(x = Substrate_Concentration, y = Enzyme_Activity)) +
+  geom_point(color = "blue", size = 2) +
+  geom_smooth(method = "lm", color = "red", se = TRUE) +
+  labs( title = "Enzyme Activity vs. Substrate Concentration",
+    x = "Substrate Concentration", y = "Enzyme Activity")
+
+
+# Part (b)
+
+# Assigning the predictor and response variables respectively
+x <- data$Substrate_Concentration # Predictor
+y <- data$Enzyme_Activity # Response
+x_bar <- mean(x)
+x_bar
+y_bar <- mean(y)
+y_bar
+s_xy <- sum((x - x_bar) * (y - y_bar)) 
+s_xx <- sum((x - x_bar)^2) 
+beta_1_cap <- (s_xy)/s_xx # according to BLUE or, MLE or, LS estimators
+beta_0_cap <- y_bar - (beta_1_cap * x_bar) # according to BLUE or, MLE or, LS estimators
+beta_0_cap # y-intercept of the regression line y = (beta_0_cap) + (beta_1_cap)*x
+beta_1_cap # coefficient of x or slope of the regression line y = (beta_0_cap) + (beta_1_cap)*x
+# Fit the linear model
+m2 <- lm(Enzyme_Activity ~ Substrate_Concentration, data = data)
+anova(m2)
+summary(m2)$r.squared       # R²
+summary(m2)$sigma^2         # MSE (Residual variance)
+
+# Given values
+f_stat <- 11331.67298
+df <- 98
+# Compute the two-sided p-value
+p_value <- (1 - pf(f_stat, df1 = 1, df = df)) * 2
+p_value
+
+# Summary of the model
+summary(m2)
+
+```
+
+
+# Problem 3
+```{r}
+library(readr)
+fish_data <- read.csv("~/Downloads/Fish.csv")
+str(fish_data)
+
+# Part (a)
+# Load required package
+library(ggplot2)
+# Create scatter plot with linear trend line
+ggplot(fish_data, aes(x = Length1, y = Weight)) +
+  geom_point(color = "darkgreen", size = 2) +  # Scatter points
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +  # Linear trend line
+  labs(title = "Fish Weight vs. Vertical Length (Length1)",
+    x = "Length1 (Vertical Length in cm)", y = "Weight (in grams)")
+
+
+# Part (b)
+# Fit the simple linear regression model
+m3 <- lm(Weight ~ Length1, data = fish_data)
+# Get 95% confidence intervals for beta0 and beta1
+confint(m3, level = 0.95)
+
+```
+
+
+# Problem 4
+```{r}
+# Part (a)
+library(UsingR)
+# Load ggplot2
+library(ggplot2)
+
+# Create the data
+price <- c(300000, 250000, 400000, 550000, 317000, 389000, 425000, 289000, 389000)
+bedrooms <- c(3, 3, 4, 5, 4, 3, 6, 3, 4)
+house_data <- data.frame(price, bedrooms)
+# Create scatter plot with linear regression line
+ggplot(house_data, aes(x = bedrooms, y = price)) +
+  geom_point(color = "steelblue", size = 3) +
+  geom_smooth(method = "lm", color = "darkred", se = TRUE) +
+  labs(title = "House Price vs. Number of Bedrooms",
+    x = "Number of Bedrooms", y = "Price (USD)")
+
+
+# Part (b)
+# Fit the linear model
+m4 <- lm(price ~ bedrooms, data = house_data)
+# Create new data for bedrooms 2 to 8
+new_data <- data.frame(bedrooms = 2:8)
+# Predict mean price with 95% confidence interval
+predicted_ci <- predict(m4, newdata = new_data, interval = "confidence", level = 0.95)
+# Combine the new data with predictions
+result <- cbind(new_data, predicted_ci)
+# Explicitly print the result to console
+print(result)
+
+
+```
+
+
+
+
+
+
+
+
+

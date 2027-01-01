@@ -1,0 +1,258 @@
+---
+title: "Soham_Sarkar_HW_2"
+author: "Soham Sarkar"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.align = 'center')
+```
+
+
+# Problem 1
+
+```{r}
+library(readr)
+df <- read_csv("~/Downloads/Sleep_health_and_lifestyle_dataset.csv")
+str(df)
+
+# Part (a)
+df$Gender <- as.factor(df$Gender)
+df$Occupation <- as.factor(df$Occupation)
+df$"BMI Category" <- as.factor(df$"BMI Category")
+df$"Sleep Disorder" <- as.factor(df$"Sleep Disorder")
+str(df)
+
+
+# Part (b) Replace values in BMI Category
+df$"BMI Category" <- as.factor(ifelse(df$"BMI Category" == "Normal Weight", "Normal",
+                               ifelse(df$"BMI Category" == "Overweight", "Obese",
+                                      df$"BMI Category")))
+table(df$"BMI Category") # Listing the updated values
+
+
+# Part (c)
+# Subset the data to keep only doctors, nurses, and scientists
+df_subset <- df[df$Occupation %in% c("Doctor", "Nurse", "Scientist"), ]
+
+# Remove the Person ID column
+df_subset <- df_subset[, !names(df_subset) %in% c("Person ID")]
+
+# Display the structure of the new dataset
+str(df_subset)
+
+
+# Part (d)
+# Calculate the average sleep duration and round to one decimal place
+avg_sleep_duration <- round(mean(df_subset$`Sleep Duration`, na.rm = TRUE), 1)
+# Print the result
+print(avg_sleep_duration)
+```
+
+
+# Problem 2
+
+```{r}
+library(readr)
+heart_data <- read_csv("~/Downloads/heart.csv")
+
+# Part (a)
+# Create a sequential ID column from 1 to 1025
+heart_data$id <- seq(1, 1025)
+# Display the first few rows to confirm changes
+head(heart_data)
+
+
+# Part (b)
+# Convert target, fbs, and exang into logical variables
+heart_data$target <- as.logical(heart_data$target)
+heart_data$fbs <- as.logical(heart_data$fbs)
+heart_data$exang <- as.logical(heart_data$exang)
+# Display the structure of the dataset to confirm changes
+str(heart_data)
+
+
+# Part(c)
+# Convert cp into a factor variable with labeled levels
+heart_data$cp <- factor(heart_data$cp, 
+                        levels = c(0, 1, 2, 3), 
+                        labels = c("typical", "atypical", "non-angina", "asymptomatic"))
+# Display the structure to confirm changes
+str(heart_data)
+# Check the distribution of the new factor variable
+table(heart_data$cp)
+
+
+# Part (d)
+# Calculate mean cholesterol for fbs > 120 mg/dl (fbs == TRUE)
+mean_chol_high_fbs <- round(mean(heart_data$chol[heart_data$fbs == TRUE], na.rm = TRUE), 2)
+# Calculate mean cholesterol for fbs <= 120 mg/dl (fbs == FALSE)
+mean_chol_low_fbs <- round(mean(heart_data$chol[heart_data$fbs == FALSE], na.rm = TRUE), 2)
+# Print the results
+print(paste("Mean cholesterol (fbs > 120 mg/dl):", mean_chol_high_fbs))
+print(paste("Mean cholesterol (fbs <= 120 mg/dl):", mean_chol_low_fbs))
+
+
+# Part (e)
+# Count patients with both higher chance of heart attack (target == TRUE) 
+# and exercise-induced angina (exang == TRUE)
+high_risk_angina <- sum(heart_data$target == TRUE & heart_data$exang == TRUE)
+# Count patients with both lower chance of heart attack (target == FALSE) 
+# and exercise-induced angina (exang == TRUE)
+low_risk_angina <- sum(heart_data$target == FALSE & heart_data$exang == TRUE)
+# Print the results
+print(paste("Patients with higher chance of heart attack, exercise-induced angina:", high_risk_angina))
+print(paste("Patients with lower chance of heart attack, exercise-induced angina:", low_risk_angina))
+
+
+# Part (f)
+# Count patients with higher chance of heart attack (target == TRUE) 
+# but NO exercise-induced angina (exang == FALSE)
+high_risk_no_angina <- sum(heart_data$target == TRUE & heart_data$exang == FALSE)
+# Count patients with lower chance of heart attack (target == FALSE) 
+# but NO exercise-induced angina (exang == FALSE)
+low_risk_no_angina <- sum(heart_data$target == FALSE & heart_data$exang == FALSE)
+# Print the results
+print(paste("Patients with higher chance of heart attack, NO exercise-induced angina:", high_risk_no_angina))
+print(paste("Patients with lower chance of heart attack, NO exercise-induced angina:", low_risk_no_angina))
+
+
+# Part (g)
+# Count patients with a higher chance of heart attack (target == TRUE)
+count_high_risk <- sum(heart_data$target == TRUE)
+# Count high-risk patients who experience "typical angina" (cp == "typical")
+count_typical_angina <- sum(heart_data$target == TRUE & heart_data$cp == "typical")
+# Calculate the proportion and round to four decimal places
+proportion_typical_angina <- round(count_typical_angina / count_high_risk, 4)
+# Print the results
+print(paste("Total patients with a higher chance of heart attack:", count_high_risk))
+print(paste("Proportion of high-risk patients with typical angina:", proportion_typical_angina))
+
+
+# Part (h)
+# Count patients with a lower chance of heart attack (target == FALSE)
+count_low_risk <- sum(heart_data$target == FALSE)
+# Count low-risk patients who experience "typical angina" (cp == "typical")
+count_typical_angina_low_risk <- sum(heart_data$target == FALSE & heart_data$cp == "typical")
+# Calculate the proportion and round to four decimal places
+proportion_typical_angina_low_risk <- round(count_typical_angina_low_risk / count_low_risk, 4)
+# Print the results
+print(paste("Total patients with a lower chance of heart attack:", count_low_risk))
+print(paste("Proportion of low-risk patients with typical angina:", proportion_typical_angina_low_risk))
+
+
+```
+
+
+# Prolem 3
+
+```{r}
+library(survival)
+str(lung)
+data(cancer, package = "survival")
+
+# Part (a)
+# Convert status into a factor variable with meaningful labels
+lung$status <- factor(lung$status, 
+                      levels = c(1, 2), 
+                      labels = c("Alive", "Dead"))
+# Display the structure to confirm changes
+str(lung)
+# Check the distribution of the new factor variable
+table(lung$status)
+
+
+# Part (b)
+# Find the youngest and oldest age of deceased patients (status == "Dead")
+youngest_deceased <- min(lung$age[lung$status == "Dead"], na.rm = TRUE)
+oldest_deceased <- max(lung$age[lung$status == "Dead"], na.rm = TRUE)
+# Print the results
+print(paste("Youngest deceased patient age:", youngest_deceased))
+print(paste("Oldest deceased patient age:", oldest_deceased))
+
+
+# Part (c)
+# Count missing values in each performance score variable
+missing_ph_ecog <- sum(is.na(lung$ph.ecog))
+missing_ph_karno <- sum(is.na(lung$ph.karno))
+missing_pat_karno <- sum(is.na(lung$pat.karno))
+# Print the results
+print(paste("Missing values in ph.ecog:", missing_ph_ecog))
+print(paste("Missing values in ph.karno:", missing_ph_karno))
+print(paste("Missing values in pat.karno:", missing_pat_karno))
+
+
+# Part (d)
+# Function to compute the mode (most frequent value)
+get_mode <- function(x) {
+  uniq_vals <- na.omit(x)  # Remove NAs
+  uniq_vals[which.max(tabulate(match(x, uniq_vals)))]
+}
+# Impute missing values with the mode
+lung$ph.ecog[is.na(lung$ph.ecog)] <- get_mode(lung$ph.ecog)
+lung$ph.karno[is.na(lung$ph.karno)] <- get_mode(lung$ph.karno)
+lung$pat.karno[is.na(lung$pat.karno)] <- get_mode(lung$pat.karno)
+# Verify that there are no more missing values
+sum(is.na(lung$ph.ecog))
+sum(is.na(lung$ph.karno))
+sum(is.na(lung$pat.karno))
+
+
+# Part (e)
+# Impute missing values in meal.cal based on the mean of non-missing values within each ph.karno group
+lung$meal.cal <- ave(lung$meal.cal, lung$ph.karno, 
+                     FUN = function(x) ifelse(is.na(x), mean(x, na.rm = TRUE), x))
+# Verify that there are no more missing values in meal.cal
+sum(is.na(lung$meal.cal))
+
+
+```
+
+
+# Problem 4
+
+```{r}
+library(survival)
+str(kidney)
+data(cancer, package = "survival")
+
+# Part (a)
+# Count female patients with PKD
+count_female_PKD <- sum(kidney$sex == 1 & kidney$disease == "PKD")
+# Print the result
+print(paste("Number of female patients with PKD:", count_female_PKD))
+
+
+# Part (b)
+# Count patients with GN or AN who are between 10 and 30 years old
+count_GN_AN <- sum((kidney$disease %in% c("GN", "AN")) & (kidney$age >= 10 & kidney$age <= 30))
+# Print the result
+print(paste("Number of patients with GN or AN aged between 10 and 30:", count_GN_AN))
+
+
+# Part (c)
+# Calculate the average frailty for patients with GN and round to 2 decimal places
+avg_frailty_GN <- round(mean(kidney$frail[kidney$disease == "GN"], na.rm = TRUE), 2)
+# Calculate the median frailty for patients with AN and round to 2 decimal places
+median_frailty_AN <- round(median(kidney$frail[kidney$disease == "AN"], na.rm = TRUE), 2)
+# Calculate the IQR of frailty for patients with PKD and round to 2 decimal places
+iqr_frailty_PKD <- round(IQR(kidney$frail[kidney$disease == "PKD"], na.rm = TRUE), 2)
+# Print the results
+print(paste("Average frailty for GN patients:", avg_frailty_GN))
+print(paste("Median frailty for AN patients:", median_frailty_AN))
+print(paste("IQR of frailty for PKD patients:", iqr_frailty_PKD))
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
